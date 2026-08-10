@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<script>(function(){try{var t=localStorage.getItem('java2dex_theme');if(t==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kotlin — JaKo Compile</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B1220'/%3E%3Crect x='10' y='10' width='12' height='12' rx='2' fill='none' stroke='%23E8963B' stroke-width='2'/%3E%3Cpath d='M13 6v4M19 6v4M13 22v4M19 22v4M6 13h4M6 19h4M22 13h4M22 19h4' stroke='%23E8963B' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
+<link rel="manifest" href="/manifest.json" />
+<meta name="theme-color" content="#0D0A1C" />
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="JaKo Compile" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+<div class="glass-bg" aria-hidden="true">
+  <div class="glass-blob copper"></div>
+  <div class="glass-blob teal"></div>
+  <div class="glass-blob pink"></div>
+</div>
+
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="/" class="brand"><span class="brand-chip"></span>JaKo Compile</a>
+    <div class="nav-right">
+      <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/convert">Convert</a>
+        <a href="/decompile">Decompile</a>
+        <a href="/smali">Smali</a>
+        <a href="/kotlin">Kotlin</a>
+        <a href="/method-converter">Method Conv.</a>
+        <a href="/history">History</a>
+        <a href="/about">About</a>
+        <a href="/help">Help</a>
+      </div>
+      <button class="btn btn-primary btn-sm install-btn">⤓ Install App</button>
+      <button class="theme-btn" id="themeToggleBtn" aria-label="Toggle theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+      <a href="/settings" class="gear-btn" aria-label="Settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </a>
+      <button class="nav-toggle" aria-label="Toggle menu">☰</button>
+    </div>
+  </div>
+</nav>
+
+<div class="tabbar">
+  <div class="tabbar-inner">
+    <a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/></svg>Home</a>
+    <a href="/convert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h13M17 7l-3-3M17 7l-3 3"/><path d="M20 17H7M7 17l3-3M7 17l3 3"/></svg>Convert</a>
+    <a href="/decompile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>Decompile</a>
+    <a href="/history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>History</a>
+    <a href="/settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings</a>
+  </div>
+</div>
+
+<main class="page-main">
+  <section class="wrap" style="padding-top:40px;">
+    <span class="eyebrow">Convert</span>
+    <h1 style="font-size:clamp(26px,4vw,36px); margin-top:10px;">Compile and dex your Kotlin source</h1>
+    <p class="lede" style="margin-top:8px;">Upload .kt files, paste code, or both. Compiles with kotlinc, then d8 (and optionally baksmali).</p>
+
+    <div class="grid-2" style="margin-top:32px; align-items:start;">
+      <div class="card">
+        <div class="tabs">
+          <div class="tab active" data-tab="upload">Upload Files</div>
+          <div class="tab" data-tab="paste">Paste Code</div>
+        </div>
+
+        <div class="panel active" id="panel-upload">
+          <div class="dropzone" id="dropzone">
+            <div class="dz-icon">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" style="margin:0 auto;"><path d="M12 4v11m0-11 4 4m-4-4-4 4M5 16v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <p>Click to choose .kt files<br/>or drag &amp; drop them here</p>
+            <p style="margin-top:8px; font-size:11.5px;">.kt files, or a .zip of a project</p>
+          </div>
+          <input type="file" id="fileInput" accept=".kt,.zip" multiple />
+        </div>
+
+        <div class="panel" id="panel-paste">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:10px; flex-wrap:wrap;">
+            <label class="field-label" style="margin:0;">Filename</label>
+            <select id="templatePicker" style="background:var(--ink-2); color:var(--muted); border:1px solid var(--line); border-radius:8px; padding:6px 10px; font-size:12.5px; font-family:var(--font-mono);">
+              <option value="">+ Insert template…</option>
+              <option value="activity">Android Activity</option>
+              <option value="dialog">Custom Dialog</option>
+              <option value="data">Data class</option>
+              <option value="main">Top-level fun main()</option>
+            </select>
+          </div>
+          <input type="text" id="pasteFilename" placeholder="MyClass.kt" />
+          <textarea id="pasteCode" placeholder="Paste your Kotlin code here, any length..." spellcheck="false"></textarea>
+          <div class="paste-actions">
+            <span class="charcount" id="charcount">0 characters</span>
+            <span id="syntaxStatus" style="font-size:11.5px; font-family:var(--font-mono);"></span>
+            <button class="btn btn-ghost btn-sm" id="addPasteBtn">+ Add to queue</button>
+          </div>
+        </div>
+
+        <details style="margin-top:16px;">
+          <summary style="cursor:pointer; font-size:12.5px; color:var(--muted); font-family:var(--font-mono);">⚙ Advanced (multidex, DEX output only)</summary>
+          <div style="margin-top:10px; display:grid; gap:10px;">
+            <div>
+              <label class="field-label">Force these classes into the primary dex (comma or newline separated)</label>
+              <input type="text" id="mainDexClassesInput" placeholder="e.g. MainActivity, MyApplication" />
+            </div>
+            <div>
+              <label class="field-label">Min API level (optional, enables legacy multidex splitting)</label>
+              <input type="text" id="minApiInput" placeholder="e.g. 19" style="max-width:140px;" />
+            </div>
+          </div>
+        </details>
+
+        <div class="filelist" id="filelistWrap" style="display:none;">
+          <h3>Queue <span style="font-weight:400; color:var(--muted-2); font-size:11px;">(drag to reorder)</span></h3>
+          <div id="fileList"></div>
+        </div>
+        </div>
+
+        <div style="display:flex; gap:10px; margin-top:20px;">
+          <button class="btn btn-primary" id="toDexBtn" disabled style="flex:1;">→ DEX <span style="opacity:0.7; font-weight:400; font-size:12px;">(Ctrl+Enter)</span></button>
+          <button class="btn btn-ghost" id="toSmaliBtn" disabled style="flex:1;">→ Smali</button>
+        </div>
+        <div id="progressWrap" style="display:none; margin-top:14px;">
+          <div style="height:6px; background:var(--ink-2); border-radius:4px; overflow:hidden; border:1px solid var(--line);">
+            <div id="progressBar" style="height:100%; width:0%; background:linear-gradient(90deg, var(--copper), var(--teal)); transition:width 0.15s;"></div>
+          </div>
+          <div id="progressLabel" style="font-size:11.5px; color:var(--muted-2); font-family:var(--font-mono); margin-top:6px;">Uploading… 0%</div>
+        </div>
+        <div class="status" id="status"></div>
+        <div id="errorActions" style="display:none; margin-top:10px;">
+          <button class="btn btn-ghost btn-sm" id="copyErrorBtn">📋 Copy all errors</button>
+        </div>
+        <div id="inspectorCard" class="card" style="display:none; margin-top:16px; background:var(--ink-2);">
+          <h3 style="margin-bottom:12px; font-size:13.5px; color:var(--teal);">Output</h3>
+          <div id="inspectorBody" style="font-size:12.5px; font-family:var(--font-mono); color:var(--muted); line-height:1.8;"></div>
+        </div>
+        <div class="card" id="previewCard" style="display:none; margin-top:16px; padding:0; overflow:hidden;">
+          <div style="padding:14px 18px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center;">
+            <h3 style="font-size:13px; margin:0;">Smali preview</h3>
+            <button class="btn btn-ghost btn-sm" id="copyPreviewBtn">📋 Copy</button>
+          </div>
+          <pre id="previewBody" style="margin:14px; padding:16px; background:var(--ink-2); border-radius:10px; font-family:var(--font-mono); font-size:11.5px; line-height:1.7; color:var(--text); max-height:360px; overflow:auto; white-space:pre-wrap;"></pre>
+        </div>
+      </div>
+
+      <div>
+        <div class="card" style="margin-bottom:20px;">
+          <h3 style="margin-bottom:14px;">Pipeline</h3>
+          <div class="pipeline" style="flex-direction:column; align-items:stretch;">
+            <div class="stage" id="stage-source"><span class="stage-label">Source</span><p class="stage-desc" id="stage-source-desc">Waiting for files…</p></div>
+            <div class="stage-arrow" style="height:20px;"></div>
+            <div class="stage" id="stage-compile"><span class="stage-label">Compile</span><p class="stage-desc" id="stage-compile-desc">kotlinc</p></div>
+            <div class="stage-arrow" style="height:20px;"></div>
+            <div class="stage" id="stage-dex"><span class="stage-label">Dex / Smali</span><p class="stage-desc" id="stage-dex-desc">d8 (+ baksmali)</p></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom:10px;">Good to know</h3>
+          <ul style="margin:0; padding-left:18px; color:var(--muted); font-size:13.5px; line-height:1.9;">
+            <li>Up to 20MB per file, 50 files per run — or upload a .zip and it's auto-extracted.</li>
+            <li>Android SDK classes (android.app.*, android.widget.*, etc.) compile out of the box.</li>
+            <li>Kotlin stdlib functions compile and dex fine, but the stdlib itself must be bundled in your final APK to run — see <a href="/help" style="color:var(--copper);">Help</a>.</li>
+            <li>Files are deleted from the server right after your download starts.</li>
+            <li>Successful and failed runs are saved to <a href="/history" style="color:var(--copper);">History</a> in your browser.</li>
+            <li><kbd style="font-family:var(--font-mono); background:var(--panel); padding:1px 5px; border-radius:4px; border:1px solid var(--line);">Ctrl+Enter</kbd> to convert, <kbd style="font-family:var(--font-mono); background:var(--panel); padding:1px 5px; border-radius:4px; border:1px solid var(--line);">Esc</kbd> to clear the queue.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>JaKo Compile — kotlinc + d8 + baksmali, in the browser.</span>
+    <span>Free to use. No account required.</span>
+  </div>
+</footer>
+
+<script src="/js/nav.js"></script>
+<script src="/js/history.js"></script>
+<script src="/js/notify.js"></script>
+<script>
+  // ---- tab switching ----
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById('panel-' + tab.dataset.tab).classList.add('active');
+    });
+  });
+
+  // ---- shared file list: each entry is { name, source: File, type: 'file'|'pasted' } ----
+  let selectedFiles = [];
+
+  const fileListEl = document.getElementById('fileList');
+  const filelistWrap = document.getElementById('filelistWrap');
+  const toDexBtn = document.getElementById('toDexBtn');
+  const toSmaliBtn = document.getElementById('toSmaliBtn');
+  const statusEl = document.getElementById('status');
+  const stageSourceDesc = document.getElementById('stage-source-desc');
+
+  function renderFileList() {
+    fileListEl.innerHTML = '';
+    filelistWrap.style.display = selectedFiles.length ? 'block' : 'none';
+    stageSourceDesc.textContent = selectedFiles.length
+      ? selectedFiles.length + ' file' + (selectedFiles.length > 1 ? 's' : '') + ' queued'
+      : 'Waiting for files…';
+
+    selectedFiles.forEach((entry, i) => {
+      const div = document.createElement('div');
+      div.className = 'fileitem';
+      div.draggable = true;
+      div.dataset.index = i;
+      const sizeKb = (entry.source.size / 1024).toFixed(1);
+      const badgeMap = { pasted: 'badge-pasted', zip: 'badge-progress', file: 'badge-file' };
+      const badgeClass = badgeMap[entry.type] || 'badge-file';
+      const badgeLabel = entry.type === 'pasted' ? 'pasted' : entry.type === 'zip' ? 'zip' : 'file';
+      div.innerHTML = `<span style="cursor:grab; color:var(--muted-2); font-family:var(--font-mono); font-size:13px;" title="Drag to reorder">⠿</span><span class="badge ${badgeClass}">${badgeLabel}</span><span class="name">${entry.name}</span><span class="size">${sizeKb} KB</span>`;
+      const btn = document.createElement('button');
+      btn.className = 'remove';
+      btn.textContent = 'remove';
+      btn.onclick = () => { selectedFiles.splice(i, 1); renderFileList(); };
+      div.appendChild(btn);
+
+      div.addEventListener('dragstart', (e) => {
+        div.style.opacity = '0.4';
+        e.dataTransfer.setData('text/plain', String(i));
+        e.dataTransfer.effectAllowed = 'move';
+      });
+      div.addEventListener('dragend', () => { div.style.opacity = '1'; });
+      div.addEventListener('dragover', (e) => { e.preventDefault(); div.style.borderColor = 'var(--copper)'; });
+      div.addEventListener('dragleave', () => { div.style.borderColor = 'var(--line)'; });
+      div.addEventListener('drop', (e) => {
+        e.preventDefault();
+        div.style.borderColor = 'var(--line)';
+        const fromIndex = parseInt(e.dataTransfer.getData('text/plain'), 10);
+        const toIndex = parseInt(div.dataset.index, 10);
+        if (fromIndex === toIndex || isNaN(fromIndex)) return;
+        const [moved] = selectedFiles.splice(fromIndex, 1);
+        selectedFiles.splice(toIndex, 0, moved);
+        renderFileList();
+      });
+
+      fileListEl.appendChild(div);
+    });
+    toDexBtn.disabled = selectedFiles.length === 0;
+    toSmaliBtn.disabled = selectedFiles.length === 0;
+  }
+
+  // ---- upload mode ----
+  const dropzone = document.getElementById('dropzone');
+  const fileInput = document.getElementById('fileInput');
+
+  dropzone.addEventListener('click', () => fileInput.click());
+  dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('drag'); });
+  dropzone.addEventListener('dragleave', () => dropzone.classList.remove('drag'));
+  dropzone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    dropzone.classList.remove('drag');
+    addUploadedFiles(e.dataTransfer.files);
+  });
+  fileInput.addEventListener('change', () => { addUploadedFiles(fileInput.files); fileInput.value = ''; });
+
+  function addUploadedFiles(fileListObj) {
+    let added = 0;
+    for (const f of fileListObj) {
+      const lower = f.name.toLowerCase();
+      if (lower.endsWith('.kt')) { selectedFiles.push({ name: f.name, source: f, type: 'file' }); added++; }
+      else if (lower.endsWith('.zip')) { selectedFiles.push({ name: f.name, source: f, type: 'zip' }); added++; }
+    }
+    renderFileList();
+    if (added) showToast(added + ' file' + (added > 1 ? 's' : '') + ' added to queue');
+  }
+
+  // ---- paste mode ----
+  const pasteCode = document.getElementById('pasteCode');
+  const pasteFilename = document.getElementById('pasteFilename');
+  const charcount = document.getElementById('charcount');
+  const addPasteBtn = document.getElementById('addPasteBtn');
+  const syntaxStatus = document.getElementById('syntaxStatus');
+
+  pasteCode.addEventListener('input', () => {
+    charcount.textContent = pasteCode.value.length.toLocaleString() + ' characters';
+    if (!pasteFilename.dataset.userEdited) {
+      const name = detectClassName(pasteCode.value);
+      pasteFilename.value = name ? name + '.kt' : '';
+    }
+    updateSyntaxStatus();
+  });
+  pasteFilename.addEventListener('input', () => { pasteFilename.dataset.userEdited = '1'; });
+
+  // Lightweight client-side check: brace/paren/bracket balance + unterminated
+  // string/char literals, skipping comments and literal contents. This is not
+  // a real parser — it just catches the most common typo-level mistakes
+  // before a round-trip to the server.
+  function validateJavaSyntaxBasic(code) {
+    const stack = [];
+    const pairs = { '{': '}', '(': ')', '[': ']' };
+    const closers = { '}': '{', ')': '(', ']': '[' };
+    let inLineComment = false, inBlockComment = false, inString = false, inChar = false;
+    let issues = [];
+
+    for (let i = 0; i < code.length; i++) {
+      const c = code[i];
+      const next = code[i + 1];
+
+      if (inLineComment) { if (c === '\n') inLineComment = false; continue; }
+      if (inBlockComment) { if (c === '*' && next === '/') { inBlockComment = false; i++; } continue; }
+      if (inString) { if (c === '\\') { i++; continue; } if (c === '"') inString = false; continue; }
+      if (inChar) { if (c === '\\') { i++; continue; } if (c === "'") inChar = false; continue; }
+
+      if (c === '/' && next === '/') { inLineComment = true; i++; continue; }
+      if (c === '/' && next === '*') { inBlockComment = true; i++; continue; }
+      if (c === '"') { inString = true; continue; }
+      if (c === "'") { inChar = true; continue; }
+
+      if (pairs[c]) stack.push(c);
+      else if (closers[c]) {
+        if (stack.length === 0 || stack[stack.length - 1] !== closers[c]) {
+          issues.push(`Unexpected '${c}'`);
+        } else {
+          stack.pop();
+        }
+      }
+    }
+
+    if (inString) issues.push('Unterminated string literal');
+    if (inBlockComment) issues.push('Unterminated /* comment');
+    if (stack.length) issues.push(stack.length + ' unclosed ' + stack.map(c => `'${c}'`).join(', '));
+
+    return { balanced: issues.length === 0, issues };
+  }
+
+  function updateSyntaxStatus() {
+    const code = pasteCode.value;
+    if (!code.trim()) { syntaxStatus.textContent = ''; return; }
+    const result = validateJavaSyntaxBasic(code);
+    if (result.balanced) {
+      syntaxStatus.textContent = '✓ balanced';
+      syntaxStatus.style.color = 'var(--teal)';
+    } else {
+      syntaxStatus.textContent = '⚠ ' + result.issues[0];
+      syntaxStatus.style.color = 'var(--danger)';
+    }
+  }
+
+  function detectClassName(code) {
+    let m = code.match(/\bclass\s+([A-Za-z_$][A-Za-z0-9_$]*)/);
+    if (m) return m[1];
+    m = code.match(/\bobject\s+([A-Za-z_$][A-Za-z0-9_$]*)/);
+    if (m) return m[1];
+    return null;
+  }
+
+  // ---- code templates (Kotlin) ----
+  const CODE_TEMPLATES = {
+    activity: `import android.app.Activity\nimport android.os.Bundle\nimport android.widget.TextView\n\nclass MyActivity : Activity() {\n    override fun onCreate(savedInstanceState: Bundle?) {\n        super.onCreate(savedInstanceState)\n        val tv = TextView(this)\n        tv.text = "Hello from MyActivity"\n        setContentView(tv)\n    }\n}\n`,
+    dialog: `import android.app.Activity\nimport android.app.AlertDialog\nimport android.widget.TextView\n\nobject MyDialog {\n    fun show(activity: Activity, title: String, message: String) {\n        val view = TextView(activity)\n        view.setPadding(40, 30, 40, 30)\n        view.text = message\n        AlertDialog.Builder(activity)\n            .setTitle(title)\n            .setView(view)\n            .setPositiveButton("OK", null)\n            .show()\n    }\n}\n`,
+    data: `data class Person(val name: String, val age: Int) {\n    override fun toString(): String = "$name ($age)"\n}\n`,
+    main: `fun greet(name: String): String {\n    return "Hello, $name! Sum=" + (2 + 3)\n}\n\nfun main() {\n    println(greet("Tanzir"))\n}\n`,
+  };
+
+  const templatePicker = document.getElementById('templatePicker');
+  templatePicker.addEventListener('change', () => {
+    const key = templatePicker.value;
+    templatePicker.value = '';
+    if (!key || !CODE_TEMPLATES[key]) return;
+    if (pasteCode.value.trim() && !confirm('This will replace the current paste editor content. Continue?')) return;
+    pasteCode.value = CODE_TEMPLATES[key];
+    pasteCode.dispatchEvent(new Event('input'));
+    pasteCode.focus();
+  });
+
+  addPasteBtn.addEventListener('click', () => {
+    const code = pasteCode.value;
+    if (!code.trim()) { showStatus('Paste some Kotlin code first.', 'error'); return; }
+    let filename = pasteFilename.value.trim();
+    if (!filename) filename = 'Pasted' + Date.now() + '.kt';
+    if (!filename.endsWith('.kt')) filename += '.kt';
+
+    const blob = new Blob([code], { type: 'text/plain' });
+    const file = new File([blob], filename, { type: 'text/plain' });
+    selectedFiles.push({ name: filename, source: file, type: 'pasted' });
+    renderFileList();
+    showToast(filename + ' added to queue');
+
+    pasteCode.value = '';
+    pasteFilename.value = '';
+    delete pasteFilename.dataset.userEdited;
+    charcount.textContent = '0 characters';
+    statusEl.classList.remove('show');
+  });
+
+  function showStatus(msg, type) {
+    statusEl.textContent = msg;
+    statusEl.className = `status show ${type}`;
+  }
+
+  function setStage(stageId, mode) {
+    const el = document.getElementById(stageId);
+    el.style.borderColor = mode === 'active' ? 'var(--copper)' : mode === 'done' ? 'var(--teal)' : 'var(--line)';
+  }
+  function resetStages() {
+    ['stage-source', 'stage-compile', 'stage-dex'].forEach(id => setStage(id, 'idle'));
+  }
+
+  let lastErrorText = '';
+
+  const progressWrap = document.getElementById('progressWrap');
+  const progressBar = document.getElementById('progressBar');
+  const progressLabel = document.getElementById('progressLabel');
+  const errorActions = document.getElementById('errorActions');
+  const copyErrorBtn = document.getElementById('copyErrorBtn');
+  const inspectorCard = document.getElementById('inspectorCard');
+  const inspectorBody = document.getElementById('inspectorBody');
+  const previewCard = document.getElementById('previewCard');
+  const previewBody = document.getElementById('previewBody');
+
+  function renderErrorDetail(errJson) {
+    errorActions.style.display = 'none';
+    lastErrorText = '';
+
+    const baseMsg = errJson.error || 'Conversion failed';
+    const rawDetails = errJson.details || '';
+    lastErrorText = baseMsg + (rawDetails ? '\n\n' + rawDetails : '');
+
+    if (errJson.parsedErrors && errJson.parsedErrors.length) {
+      let html = `<strong style="color:var(--danger);">${escapeHtmlLocal(baseMsg)}</strong><div style="margin-top:10px; display:flex; flex-direction:column; gap:8px;">`;
+      errJson.parsedErrors.slice(0, 30).forEach(e => {
+        html += `<div style="border-left:2px solid var(--danger); padding-left:10px;">
+          <div style="font-family:var(--font-mono); font-size:12px; color:var(--muted);">${escapeHtmlLocal(e.file)}:${e.line} · ${e.level}</div>
+          <div>${escapeHtmlLocal(e.message)}</div>
+        </div>`;
+      });
+      if (errJson.parsedErrors.length > 30) html += `<div class="muted" style="font-size:12px;">…and ${errJson.parsedErrors.length - 30} more. Use "Copy all errors" for the full list.</div>`;
+      html += '</div>';
+      statusEl.innerHTML = html;
+      statusEl.className = 'status show error';
+    } else {
+      showStatus(lastErrorText, 'error');
+    }
+
+    if (lastErrorText) errorActions.style.display = 'block';
+  }
+
+  function escapeHtmlLocal(str) {
+    const div = document.createElement('div');
+    div.textContent = str == null ? '' : String(str);
+    return div.innerHTML;
+  }
+
+  copyErrorBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(lastErrorText);
+      showToast('Error copied to clipboard');
+    } catch (e) {
+      showToast('Could not copy — select and copy manually');
+    }
+  });
+
+  function renderInspector(headers, dexBlob) {
+    const classCount = headers.get('X-Compiled-Class-Count');
+    const classesRaw = headers.get('X-Compiled-Classes');
+    const dexCount = headers.get('X-Dex-File-Count');
+    if (!classCount) { inspectorCard.style.display = 'none'; return; }
+
+    const classNames = classesRaw ? decodeURIComponent(classesRaw).split(',').filter(Boolean) : [];
+    const multidex = parseInt(dexCount, 10) > 1;
+
+    let html = `
+      <div>Classes compiled: <strong style="color:var(--text);">${classCount}</strong></div>
+      <div>Dex files: <strong style="color:var(--text);">${dexCount}</strong>${multidex ? ' <span class="badge badge-progress" style="margin-left:6px;">multidex</span>' : ''}</div>
+      <div>Output size: <strong style="color:var(--text);">${(dexBlob.size / 1024).toFixed(1)} KB</strong></div>`;
+    if (classNames.length) {
+      html += `<div style="margin-top:8px; color:var(--muted-2);">${classNames.slice(0, 15).map(escapeHtmlLocal).join(', ')}${classNames.length > 15 ? ', …' : ''}</div>`;
+    }
+    const mdMatched = headers.get('X-MainDex-Matched');
+    const mdUnmatched = headers.get('X-MainDex-Unmatched');
+    if (mdMatched) {
+      html += `<div style="margin-top:6px;">Main-dex classes matched: <strong style="color:var(--text);">${mdMatched}</strong></div>`;
+    }
+    if (mdUnmatched) {
+      html += `<div style="color:var(--danger);">Not found: ${escapeHtmlLocal(decodeURIComponent(mdUnmatched))}</div>`;
+    }
+    inspectorBody.innerHTML = html;
+    inspectorCard.style.display = 'block';
+  }
+
+  function xhrUpload(url, formData, onProgress) {
+    return new Promise((resolve, reject) => {
+      const xhr = new XMLHttpRequest();
+      xhr.open('POST', url);
+      xhr.responseType = 'blob';
+      xhr.upload.addEventListener('progress', (e) => {
+        if (e.lengthComputable) onProgress(Math.round((e.loaded / e.total) * 100));
+      });
+      xhr.onload = () => resolve(xhr);
+      xhr.onerror = () => reject(new Error('Network error'));
+      xhr.send(formData);
+    });
+  }
+
+  async function runCompile(target) {
+    if (selectedFiles.length === 0) return;
+    const btn = target === 'dex' ? toDexBtn : toSmaliBtn;
+    const otherBtn = target === 'dex' ? toSmaliBtn : toDexBtn;
+    btn.disabled = true; otherBtn.disabled = true;
+    resetStages();
+    inspectorCard.style.display = 'none';
+    previewCard.style.display = 'none';
+    errorActions.style.display = 'none';
+    setStage('stage-source', 'done');
+    setStage('stage-compile', 'active');
+    showStatus('Uploading…', 'info');
+    progressWrap.style.display = 'block';
+    progressBar.style.width = '0%';
+    progressLabel.textContent = 'Uploading… 0%';
+
+    j2dEnsureNotifyPermission();
+    j2dNotify('JaKo Compile', target === 'dex' ? 'Compiling Kotlin to DEX…' : 'Compiling Kotlin to Smali…', null);
+
+    const url = target === 'dex' ? '/kotlin-to-dex' : '/kotlin-to-smali';
+    const formData = new FormData();
+    selectedFiles.forEach(entry => formData.append('kotlinFiles', entry.source, entry.name));
+    if (target === 'dex') {
+      const mainDexClasses = document.getElementById('mainDexClassesInput').value.trim();
+      const minApi = document.getElementById('minApiInput').value.trim();
+      if (mainDexClasses) formData.append('mainDexClasses', mainDexClasses);
+      if (minApi) formData.append('minApi', minApi);
+    }
+    const inputFilesMeta = selectedFiles.map(e => ({ name: e.name, size: e.source.size, kind: e.type }));
+    const kind = target === 'dex' ? 'kotlin-to-dex' : 'kotlin-to-smali';
+
+    try {
+      const xhr = await xhrUpload(url, formData, (pct) => {
+        progressBar.style.width = pct + '%';
+        progressLabel.textContent = pct < 100 ? `Uploading… ${pct}%` : 'Compiling…';
+        if (pct >= 100) showStatus('Compiling…', 'info');
+      });
+      progressWrap.style.display = 'none';
+
+      if (xhr.status < 200 || xhr.status >= 300) {
+        const text = await xhr.response.text();
+        let errJson = {};
+        try { errJson = JSON.parse(text); } catch (e) { errJson = { error: 'Compilation failed', details: text }; }
+        renderErrorDetail(errJson);
+        setStage('stage-compile', 'idle');
+        setStage('stage-dex', 'idle');
+        j2dNotify('JaKo Compile — failed', errJson.error || 'Compilation failed', null);
+        J2DHistory.add({ kind, inputFiles: inputFilesMeta, status: 'error', errorMessage: (errJson.error || 'Failed') + (errJson.details ? ' — ' + String(errJson.details).slice(0, 400) : '') });
+        btn.disabled = false; otherBtn.disabled = false;
+        return;
+      }
+
+      setStage('stage-compile', 'done');
+      setStage('stage-dex', 'active');
+
+      const blob = xhr.response;
+      const disposition = xhr.getResponseHeader('Content-Disposition') || '';
+      const match = disposition.match(/filename="(.+)"/);
+      const filename = match ? match[1] : (target === 'dex' ? 'classes.dex' : 'smali-output.zip');
+
+      setStage('stage-dex', 'done');
+
+      if (target === 'dex') {
+        renderInspector({ get: (h) => xhr.getResponseHeader(h) }, blob);
+      } else {
+        const smaliCount = xhr.getResponseHeader('X-Smali-File-Count');
+        const methodCount = xhr.getResponseHeader('X-Method-Count');
+        const fieldCount = xhr.getResponseHeader('X-Field-Count');
+        const previewRaw = xhr.getResponseHeader('X-Smali-Preview');
+        inspectorBody.innerHTML = `
+          <div>Smali files: <strong style="color:var(--text);">${smaliCount || '—'}</strong></div>
+          <div>Methods: <strong style="color:var(--text);">${methodCount || '—'}</strong> <span style="color:var(--muted-2);">/ 65536 per dex</span></div>
+          <div>Fields: <strong style="color:var(--text);">${fieldCount || '—'}</strong> <span style="color:var(--muted-2);">/ 65536 per dex</span></div>`;
+        inspectorCard.style.display = 'block';
+        if (previewRaw) {
+          previewBody.textContent = decodeURIComponent(previewRaw);
+          previewCard.style.display = 'block';
+        }
+      }
+
+      const url2 = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url2; a.download = filename;
+      document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url2);
+
+      showStatus(`Done — downloaded ${filename}`, 'success');
+      j2dNotify('JaKo Compile — done ✓', `Downloaded ${filename}`, 'Saved to History');
+
+      const historyEntry = { kind, inputFiles: inputFilesMeta, status: 'success', outputName: filename, outputSizeBytes: blob.size };
+      if (blob.size <= J2DHistory.maxStoredOutputBytes) {
+        try { historyEntry.outputBase64 = await blobToBase64(blob); } catch (e) {}
+      }
+      J2DHistory.add(historyEntry);
+    } catch (err) {
+      progressWrap.style.display = 'none';
+      showStatus('Network error: ' + err.message, 'error');
+      lastErrorText = 'Network error: ' + err.message;
+      errorActions.style.display = 'block';
+      resetStages();
+      j2dNotify('JaKo Compile — error', 'Network error', null);
+      J2DHistory.add({ kind, inputFiles: inputFilesMeta, status: 'error', errorMessage: 'Network error: ' + err.message });
+    } finally {
+      btn.disabled = false; otherBtn.disabled = false;
+    }
+  }
+
+  toDexBtn.addEventListener('click', () => runCompile('dex'));
+  toSmaliBtn.addEventListener('click', () => runCompile('smali'));
+
+  document.getElementById('copyPreviewBtn').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(previewBody.textContent); showToast('Preview copied to clipboard'); }
+    catch (e) { showToast('Could not copy — select manually'); }
+  });
+
+  // ---- keyboard shortcuts ----
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+      e.preventDefault();
+      if (!toDexBtn.disabled) runCompile('dex');
+    } else if (e.key === 'Escape') {
+      const active = document.activeElement;
+      const isTyping = active && (active.tagName === 'TEXTAREA' || active.tagName === 'INPUT');
+      if (!isTyping && selectedFiles.length) {
+        selectedFiles = [];
+        renderFileList();
+        showToast('Queue cleared');
+      }
+    }
+  });
+</script>
+</body>
+</html>
